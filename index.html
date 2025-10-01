@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="style.css">
+	<title>Envelope Animation</title>
+</head>
+
+<body>
+	<div class="animation-body">
+		<div class="animation-wrapper">
+			<!-- ENVELOPE -->
+			<div id="envelope" class="close">
+				<div class="seal-flap front close"></div>
+				<div class="bottom-and-side-flap front"></div>
+			</div>
+			<!-- LETTER -->
+			<div class="letter-wrapper close">
+				<div class="letter">
+					<p class="title">Happy Birthday!</p>
+					<p>
+						I hope you have an amazing day filled with laughter, good company, and plenty of cake! Wishing you all the best in the year ahead!
+					</p>
+					<p> Warm regards, <br /> Amya and Kayla Moore </p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		const envelope = document.querySelector("#envelope");
+		const envelope_sealFlap = document.querySelector("#envelope .seal-flap");
+		const letter = document.querySelector(".letter-wrapper");
+
+		envelope.addEventListener("click", () => {
+			envelope_sealFlap.classList.toggle("open");
+			envelope_sealFlap.classList.toggle("close");
+
+			envelope.classList.toggle("open");
+			envelope.classList.toggle("close");
+
+			letter.classList.toggle("open");
+			letter.classList.toggle("close");
+		});
+	</script>
+
+</body>
+
+</html>

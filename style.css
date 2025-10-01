@@ -1,0 +1,209 @@
+/* =================== imported fonts =================== */
+@import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap');
+
+/* ---------- sub-header ---------- */
+
+/* =================== global variables =================== */
+:root {
+	--primary-dark-blue: #005FA3;
+	--primary-light-blue: #71A7D8;
+	--primary-medium-blue: #3E86C9;
+	--primary-white: white;
+	--primary-light-grey: #F2F2F2;
+
+	--primary-dark-pink: #d4566f;
+	--primary-medium-pink: #df98a6;
+	--primary-light-pink: #f5bbc9;
+
+	--primary-std-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+	--primary-border-radius: 6px;
+
+	--primary-envelope-top-position: 0px;
+	--primary-envelope-width: 80vw;
+	--primary-envelope-height: 30vh;
+	--primary-envelope-seal-flap-height: 14vh;
+}
+
+/* =================== reset default styles =================== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* =================== base page styles =================== */
+body {
+	font-family: "Alan Sans", sans-serif;
+}
+
+/* =================== font styles =================== */
+p {
+	font-size: 1em;
+}
+
+/* =================== constants =================== */
+
+.animation-body {
+	height: 100vh;
+	background-color: var(--primary-light-grey);
+	overflow: hidden;
+}
+
+.animation-wrapper {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+}
+
+#envelope {
+	position: relative;
+	width: calc(var(--primary-envelope-width) - 0.2vw);
+	height: calc(var(--primary-envelope-height) - 1vh);
+	background-color: var(--primary-dark-pink);
+	box-shadow: var(--primary-std-box-shadow);
+	border-radius: 0 0 var(--primary-border-radius) var(--primary-border-radius);
+	cursor: pointer;
+}
+
+#envelope .front {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+#envelope .seal-flap {
+	z-index: 3;
+	border-left: calc(var(--primary-envelope-width) / 2) solid transparent;
+	border-right: calc(var(--primary-envelope-width) / 2) solid transparent;
+	border-top: calc(var(--primary-envelope-seal-flap-height) + 40px) solid var(--primary-dark-pink);
+	transform-origin: top;
+	pointer-events: none;
+}
+
+#envelope .bottom-and-side-flap {
+	z-index: 2;
+	border-left: calc(var(--primary-envelope-width) / 2) solid var(--primary-light-pink);
+	border-right: calc(var(--primary-envelope-width) / 2) solid var(--primary-light-pink);
+	border-bottom: calc(var(--primary-envelope-height) - var(--primary-envelope-seal-flap-height)) solid var(--primary-medium-pink);
+	border-top: var(--primary-envelope-seal-flap-height) solid transparent;
+	border-radius: 0 0 var(--primary-border-radius) var(--primary-border-radius);
+}
+
+/* ----- LETTER STYLES ----- */
+.letter-wrapper {
+	position: absolute;
+	z-index: 1;
+	overflow: hidden;
+	background-color: var(--primary-white);
+	border-radius: var(--primary-border-radius);
+	border: 2px solid #ebebeb;
+	width: calc(var(--primary-envelope-width) - 10vw);
+}
+
+.letter-wrapper .letter {
+	padding: 4rem 2rem;
+	text-align: center;
+}
+
+.letter-wrapper .title {
+	text-transform: capitalize;
+	font-weight: 700;
+	font-size: 1.3em;
+	margin-bottom: 1rem;
+}
+
+.letter-wrapper .letter p {
+	margin-bottom: 1rem;
+}
+
+/* ----- OPEN/CLOSE STYLES ----- */
+#envelope.close {
+	top: var(--primary-envelope-top-position);
+
+	transition-property: top;
+	transition-duration: 1s;
+	transition-timing-function: ease-out;
+}
+
+#envelope.open {
+	top: 300px;
+
+	transition-property: top;
+	transition-duration: 1s;
+	transition-timing-function: ease-out;
+	transition-delay: 600ms;
+}
+
+#envelope .seal-flap.close {
+	z-index: 3;
+	transform: rotateX(0deg);
+
+	transition-property: transform, z-index;
+	transition-duration: 400ms, 20ms;
+	transition-timing-function: ease, ease;
+	transition-behavior: normal, normal;
+	transition-delay: 800ms, 900ms;
+}
+
+#envelope .seal-flap.open {
+	z-index: 0;
+	transform: rotateX(180deg);
+
+	transition-property: transform, z-index;
+	transition-duration: 400ms, 600ms;
+	transition-timing-function: ease, ease;
+	transition-behavior: normal, normal;
+	pointer-events: all;
+}
+
+.letter-wrapper.close {
+	height: calc(var(--primary-envelope-height) - 5vh);
+	margin-top: 0rem;
+
+	transition-property: height, margin, width;
+	transition-duration: 800ms, 800ms, 800ms;
+	transition-timing-function: ease-out, ease-out, ease-out;
+	transition-delay: 100ms;
+}
+
+.letter-wrapper.open {
+	height: 50vh;
+	
+	transition-property: height, margin, width;
+	transition-duration: 800ms, 800ms, 800ms;
+	transition-timing-function: ease-out, ease-out, ease-out;
+	transition-delay: 600ms, 600ms, 700ms;
+}
+
+/* =================== media queries =================== */
+
+/* =================== TABLET =================== */
+@media only screen and (min-width: 40.063em) {
+	:root {
+		--primary-envelope-width: 50vw;
+		--primary-envelope-height: 35vh;
+		--primary-envelope-seal-flap-height: 20vh;
+	}
+}
+
+/* =================== DESKTOP =================== */
+@media only screen and (min-width: 64.063em) {
+	:root {
+		--primary-envelope-width: 45vw;
+		--primary-envelope-height: 40vh;
+		--primary-envelope-seal-flap-height: 25vh;
+	}
+}
+
+/* =================== XL DESKTOP AND BEYOND =================== */
+@media only screen and (min-width: 90.063em) {
+	:root {
+		--primary-envelope-width: 30vw;
+		--primary-envelope-height: 35vh;
+		--primary-envelope-seal-flap-height: 20vh;
+	}
+
+}
